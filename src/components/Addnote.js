@@ -35,16 +35,14 @@ const Addnote = (props) => {
 
   return (
     <div
-      className="container my-3"
+      className="container my-3 p-4"
       style={{
         backgroundColor: props.mode === "dark" ? "white" : "#00002B",
-
         border: props.mode === "dark" ? "1px solid white" : "1px solid black",
-        width: "40%",
-        height: "70%",
+        maxWidth: "600px",
+        width: "100%",
         margin: "auto",
         borderRadius: "10px",
-        paddingBottom: "15px",
       }}
     >
       <h3
@@ -128,19 +126,19 @@ const Addnote = (props) => {
           value={note.tag}
         />
       </div>
-      <div style={{ display: "flex", gap: "10px" }}>
+      <div className="d-flex flex-wrap gap-2">
         <button type="button" className="btn btn-primary" onClick={handleclick}>
           Add Note
         </button>
         <button type="button" className="btn btn-danger" onClick={refresh}>
-          Clear Description
+          Clear
         </button>
         <button
           type="button"
           className="btn btn-success"
           onClick={handleCopyClick}
         >
-          Copy Note
+          Copy
         </button>
       </div>
     </div>

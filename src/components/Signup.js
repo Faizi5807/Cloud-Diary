@@ -35,20 +35,18 @@ const Signup = (props) => {
   };
   return (
     <div
-      className="container my-5"
+      className="container my-5 p-4"
       style={{
         backgroundColor: props.mode === "dark" ? "white" : "black",
-
         border: props.mode === "dark" ? "1px solid white" : "1px solid black",
-        width: "40%",
-        height: "70%",
+        maxWidth: "500px",
+        width: "95%",
         margin: "auto",
         borderRadius: "10px",
-        paddingBottom: "15px",
       }}
     >
       <form onSubmit={handlesubmit}>
-        <div style={{ display: "flex", justifyContent: "center" }}>
+        <div className="d-flex justify-content-center">
           <PersonFill
             style={{
               color: props.mode === "dark" ? "black" : "white",
@@ -58,15 +56,15 @@ const Signup = (props) => {
             }}
           />
         </div>
-        <div className="signup-heading">
-          <h1
-            className="my-5"
+        <div className="signup-heading text-center">
+          <h2
+            className="my-4"
             style={{
               color: props.mode === "dark" ? "black" : "white",
             }}
           >
-            Sign Up{" "}
-          </h1>
+            Create an Account
+          </h2>
         </div>
         <div className="mb-3">
           <label

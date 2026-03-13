@@ -169,8 +169,10 @@ const Notes = (props) => {
           </div>
         </div>
       </>
-      <div className="row my-3">
-        <h3 style={{ color: "white" }}>Your Notes</h3>
+      <div className="row my-4">
+        <div className="col-12">
+          <h3 className="mb-3" style={{ color: "white" }}>Your Notes</h3>
+        </div>
 
         {notes.map((notes) => {
           return (
