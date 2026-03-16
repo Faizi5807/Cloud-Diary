@@ -2,11 +2,16 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { PersonFill } from "react-bootstrap-icons";
 import BACKEND_URL from "../config";
+import Spinner from "./Spinner";
+
 const Login = (props) => {
   let navigate = useNavigate();
   const [Credentials, setCredentials] = useState({ email: "", password: "" });
+  const [loading, setLoading] = useState(false);
+
   const handlesubmit = async (e) => {
     e.preventDefault();
+    setLoading(true);
     try {
       const response = await fetch(`${BACKEND_URL}/api/auth/login`, {
         method: "POST",
@@ -33,6 +38,8 @@ const Login = (props) => {
       alert(
         "Failed to connect to server. Please check your internet connection and try again.",
       );
+    } finally {
+      setLoading(false);
     }
   };
   const onchange = (e) => {
@@ -120,7 +127,8 @@ const Login = (props) => {
           />
         </div>
         <div style={{ display: "flex", justifyContent: "center" }}>
-          <button type="submit" className="btn btn-primary">
+          <button type="submit" className="btn btn-primary d-flex align-items-center gap-2" disabled={loading}>
+            {loading && <Spinner />}
             Login
           </button>
         </div>
@@ -130,3 +138,4 @@ const Login = (props) => {
 };
 
 export default Login;
+

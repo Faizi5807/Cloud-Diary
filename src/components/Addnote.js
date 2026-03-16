@@ -1,24 +1,26 @@
-import React, { useState } from "react";
-import { useContext } from "react";
+import React, { useState, useContext } from "react";
 import notecontext from "../context/notes/noteContext";
+import Spinner from "./Spinner";
 
 const Addnote = (props) => {
   const context = useContext(notecontext);
   const { addnote } = context;
   const [text, setText] = useState("");
   const [note, setnote] = useState({ title: "", description: "", tag: "" });
+  const [loading, setLoading] = useState(false);
 
   const refresh = () => {
     setText("");
   };
-  const resetNote=()=>
-  {
+  const resetNote = () => {
     setnote({ title: "", description: "", tag: "" });
     refresh();
-  }
-  const handleclick = () => {
-    addnote(note.title, note.description, note.tag);
+  };
+  const handleclick = async () => {
+    setLoading(true);
+    await addnote(note.title, note.description, note.tag);
     resetNote();
+    setLoading(false);
   };
 
   const onchange = (e) => {
@@ -127,7 +129,13 @@ const Addnote = (props) => {
         />
       </div>
       <div className="d-flex flex-wrap gap-2">
-        <button type="button" className="btn btn-primary" onClick={handleclick}>
+        <button
+          type="button"
+          className="btn btn-primary d-flex align-items-center gap-2"
+          onClick={handleclick}
+          disabled={loading || note.title.length < 3 || note.description.length < 5}
+        >
+          {loading && <Spinner />}
           Add Note
         </button>
         <button type="button" className="btn btn-danger" onClick={refresh}>

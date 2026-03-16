@@ -5,6 +5,8 @@ import Noteitem from "./Noteitem";
 import Addnote from "./Addnote";
 import { useNavigate } from "react-router-dom";
 import ViewNote from "./ViewNote";
+import Spinner from "./Spinner";
+
 const Notes = (props) => {
   const context = useContext(notecontext);
   let navigate = useNavigate();
@@ -23,6 +25,9 @@ const Notes = (props) => {
     etag: "",
   });
   const ref = useRef(null);
+  const refClose = useRef(null);
+  const [loading, setLoading] = useState(false);
+
   const updatenote = (currentnote) => {
     ref.current.click();
     setnote({
@@ -39,10 +44,11 @@ const Notes = (props) => {
     setShowViewModal(true);
   };
 
-  const handleclick = () => {
-    // console.log("handle click");
-    editnote(note.id, note.etitle, note.edescription, note.etag);
-    // getallnotes();
+  const handleclick = async () => {
+    setLoading(true);
+    await editnote(note.id, note.etitle, note.edescription, note.etag);
+    setLoading(false);
+    refClose.current.click();
   };
 
   const onchange = (e) => {
@@ -66,8 +72,17 @@ const Notes = (props) => {
           tabIndex={-1}
           aria-labelledby="exampleModalLabel"
           aria-hidden="true"
-          ref={ref}
         >
+          {/* Button to trigger modal - using ref to click this programmatically */}
+          <button
+            ref={ref}
+            type="button"
+            className="btn btn-primary d-none"
+            data-bs-toggle="modal"
+            data-bs-target="#exampleModal"
+          >
+            Launch demo modal
+          </button>
           <div className="modal-dialog">
             <div className="modal-content">
               <div className="modal-header">
@@ -150,6 +165,7 @@ const Notes = (props) => {
               </div>
               <div className="modal-footer">
                 <button
+                  ref={refClose}
                   type="button"
                   className="btn btn-secondary"
                   data-bs-dismiss="modal"
@@ -158,10 +174,11 @@ const Notes = (props) => {
                 </button>
                 <button
                   type="button"
-                  className="btn btn-primary"
-                  data-bs-dismiss="modal"
+                  className="btn btn-primary d-flex align-items-center gap-2"
                   onClick={handleclick}
+                  disabled={loading || note.etitle.length < 3 || note.edescription.length < 5}
                 >
+                  {loading && <Spinner />}
                   Update Note
                 </button>
               </div>

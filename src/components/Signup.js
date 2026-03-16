@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { PersonFill } from "react-bootstrap-icons";
 import BACKEND_URL from "../config";
+import Spinner from "./Spinner";
+
 const Signup = (props) => {
   let navigate = useNavigate();
   const [Credentials, setCredentials] = useState({
@@ -9,8 +11,11 @@ const Signup = (props) => {
     email: "",
     password: "",
   });
+  const [loading, setLoading] = useState(false);
+
   const handlesubmit = async (e) => {
     e.preventDefault();
+    setLoading(true);
     try {
       const response = await fetch(`${BACKEND_URL}/api/auth/createuser`, {
         method: "POST",
@@ -38,6 +43,8 @@ const Signup = (props) => {
       alert(
         "Failed to connect to server. Please check your internet connection and try again.",
       );
+    } finally {
+      setLoading(false);
     }
   };
   const onchange = (e) => {
@@ -149,8 +156,10 @@ const Signup = (props) => {
           <button
             type="submit"
             style={{ margin: "0 auto" }}
-            className="btn btn-primary"
+            className="btn btn-primary d-flex align-items-center gap-2"
+            disabled={loading}
           >
+            {loading && <Spinner />}
             Register and Login
           </button>
         </div>
