@@ -1,26 +1,30 @@
 import React from "react";
 import notecontext from "./noteContext";
 import { useState } from "react";
+import BACKEND_URL from "../../config";
 
 const Notestate = (props) => {
   const notesinitial = [];
   const [notes, setNotes] = useState(notesinitial);
 
   const getallnotes = async () => {
-    // console.log("adding a new note");
-    const response = await fetch(
-      `http://localhost:5000/api/notes/fetchallnotes`,
-      {
+    try {
+      const response = await fetch(`${BACKEND_URL}/api/notes/fetchallnotes`, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
           "auth-token": localStorage.getItem("token"),
         },
+      });
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
       }
-    );
-    const json = await response.json();
-    // console.log(json);
-    setNotes(json);
+      const json = await response.json();
+      setNotes(json);
+    } catch (error) {
+      console.error("Fetch all notes error:", error);
+      // Optionally show user feedback
+    }
   };
   // const [state, setState] = useState(s1);
   // const update = ()=>{
@@ -33,53 +37,73 @@ const Notestate = (props) => {
 
   // Add a note
   const addnote = async (title, description, tag) => {
-    const response = await fetch(`http://localhost:5000/api/notes/addnote`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "auth-token": localStorage.getItem("token"),
-      },
-      body: JSON.stringify({ title, description, tag }),
-    });
-    const note = await response.json();
-    if (note._id) {
-      setNotes(notes.concat(note));
-    }
-  };
-
-  //delete a note
-  const deletenote = async (id) => {
-    const response = await fetch(
-      `http://localhost:5000/api/notes/deletenote/${id}`,
-      {
-        method: "DELETE",
-        headers: {
-          "Content-Type": "application/json",
-          "auth-token": localStorage.getItem("token"),
-        },
-      }
-    );
-    if (response.ok) {
-      const newnotes = notes.filter((note) => note._id !== id);
-      setNotes(newnotes);
-    }
-  };
-
-  //edit a note
-  const editnote = async (id, title, description, tag) => {
-    const response = await fetch(
-      `http://localhost:5000/api/notes/updatenote/${id}`,
-      {
-        method: "PUT",
+    try {
+      const response = await fetch(`${BACKEND_URL}/api/notes/addnote`, {
+        method: "POST",
         headers: {
           "Content-Type": "application/json",
           "auth-token": localStorage.getItem("token"),
         },
         body: JSON.stringify({ title, description, tag }),
+      });
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
       }
-    );
-    if (response.ok) {
+      const note = await response.json();
+      if (note._id) {
+        setNotes(notes.concat(note));
+      }
+    } catch (error) {
+      console.error("Add note error:", error);
+      // Optionally show user feedback
+    }
+  };
+
+  //delete a note
+  const deletenote = async (id) => {
+    try {
+      const response = await fetch(
+        `${BACKEND_URL}/api/notes/deletenote/${id}`,
+        {
+          method: "DELETE",
+          headers: {
+            "Content-Type": "application/json",
+            "auth-token": localStorage.getItem("token"),
+          },
+        },
+      );
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      const newnotes = notes.filter((note) => note._id !== id);
+      setNotes(newnotes);
+    } catch (error) {
+      console.error("Delete note error:", error);
+      // Optionally show user feedback
+    }
+  };
+
+  //edit a note
+  const editnote = async (id, title, description, tag) => {
+    try {
+      const response = await fetch(
+        `${BACKEND_URL}/api/notes/updatenote/${id}`,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            "auth-token": localStorage.getItem("token"),
+          },
+          body: JSON.stringify({ title, description, tag }),
+        },
+      );
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
       await getallnotes();
+    } catch (error) {
+      console.error("Edit note error:", error);
+      // Optionally show user feedback
     }
   };
   return (
