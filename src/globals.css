@@ -1,0 +1,49 @@
+/* ===== Neumorphic Design System — Color & Shadow Tokens ===== */
+
+:root {
+  /* ── Base Colors ── */
+  --bg-primary: #e0e5ec;
+  --bg-card: #e0e5ec;
+  --bg-navbar: #e0e5ec;
+  --bg-input: #e0e5ec;
+  --bg-btn: #e0e5ec;
+  --bg-btn-hover: #d6dce4;
+  --bg-modal-overlay: rgba(0, 0, 0, 0.4);
+
+  /* ── Text Colors ── */
+  --text-primary: #333333;
+  --text-secondary: #555555;
+  --text-muted: #666666;
+  --text-placeholder: #999999;
+  --text-white: #ffffff;
+
+  /* ── Accent Colors ── */
+  --accent-primary: #6c63ff;
+  --accent-danger: #e74c3c;
+  --accent-success: #27ae60;
+  --accent-warning: #f39c12;
+
+  /* ── Shadows (outer raised) ── */
+  --shadow-light: #ffffff;
+  --shadow-dark: #c2c8d0;
+  --shadow-raised: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light);
+  --shadow-raised-sm: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light);
+  --shadow-raised-lg: 10px 10px 30px var(--shadow-dark), -10px -10px 30px var(--shadow-light);
+
+  /* ── Shadows (inset / pressed) ── */
+  --shadow-inset: inset 4px 4px 6px #c8ccd1, inset -4px -4px 6px #f0f5fa;
+  --shadow-inset-sm: inset 2px 2px 5px #bec4cb, inset -2px -2px 5px #f0f5fa;
+
+  /* ── Border Radius ── */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-full: 50%;
+
+  /* ── Transitions ── */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+
+  /* ── Font ── */
+  --font-family: 'Segoe UI', sans-serif;
+}

@@ -1,23 +1,23 @@
 import React, { useState } from "react";
-import Notes from "../components/Notes";
-import ViewNote from "../components/ViewNote";
+import Notes from "./Notes";
+import ViewNote from "./ViewNote";
+
 const Home = () => {
   const [editMode, setEditMode] = useState(false);
-  const [noteToEdit, setNoteToEdit] = useState(null); // Store the note being edited
+  const [noteToEdit, setNoteToEdit] = useState(null);
 
   const handleEditNote = (note) => {
-    setEditMode(true); // Set edit mode to true
-    setNoteToEdit(note); // Set the note to edit
+    setEditMode(true);
+    setNoteToEdit(note);
   };
 
   const handleCancelEdit = () => {
-    setEditMode(false); // Exit edit mode
-    setNoteToEdit(null); // Clear the note being edited
+    setEditMode(false);
+    setNoteToEdit(null);
   };
 
   return (
     <div>
-      {/* Conditional rendering based on edit mode */}
       {editMode ? (
         <ViewNote note={noteToEdit} onCancelEdit={handleCancelEdit} />
       ) : (

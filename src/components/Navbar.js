@@ -2,17 +2,19 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import { Link, NavLink } from "react-router-dom";
 
-const Navbar = (props) => {
-  let navigate = useNavigate();
-  const handlelogout = () => {
+const Navbar = () => {
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
     localStorage.clear();
     navigate("/login");
   };
+
   return (
-    <nav className="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <nav className="navbar navbar-expand-lg neu-navbar">
       <div className="container-fluid">
         <NavLink className="navbar-brand" to="/">
-          CloudDiary
+          ☁️ CloudDiary
         </NavLink>
         <button
           className="navbar-toggler"
@@ -38,81 +40,15 @@ const Navbar = (props) => {
               </NavLink>
             </li>
           </ul>
-          
-          <div className="d-flex flex-wrap align-items-center mb-2 mb-lg-0">
-            <div className="form-check me-3">
-              <input
-                className="form-check-input"
-                onClick={props.Gmode}
-                type="radio"
-                name="flexRadioDefault"
-                id="flexRadioDefaultG"
-              />
-              <label
-                className="form-check-label text-white"
-                htmlFor="flexRadioDefaultG"
-              >
-                Green
-              </label>
-            </div>
-            <div className="form-check me-3">
-              <input
-                className="form-check-input"
-                onClick={props.Rmode}
-                type="radio"
-                name="flexRadioDefault"
-                id="flexRadioDefaultR"
-              />
-              <label
-                className="form-check-label text-white"
-                htmlFor="flexRadioDefaultR"
-              >
-                Red
-              </label>
-            </div>
-            <div className="form-check me-3">
-              <input
-                className="form-check-input"
-                onClick={props.Ymode}
-                type="radio"
-                name="flexRadioDefault"
-                id="flexRadioDefaultY"
-              />
-              <label
-                className="form-check-label text-white"
-                htmlFor="flexRadioDefaultY"
-              >
-                Yellow
-              </label>
-            </div>
-            <div className="form-check me-3">
-              <input
-                className="form-check-input"
-                onClick={props.changeMode}
-                type="radio"
-                name="flexRadioDefault"
-                id="flexRadioDefaultB"
-              />
-              <label
-                className="form-check-label text-white"
-                htmlFor="flexRadioDefaultB"
-              >
-                Blue
-              </label>
-            </div>
-          </div>
 
           {!localStorage.getItem("token") ? (
-            <div className="d-flex mt-2 mt-lg-0">
-              <Link className="btn btn-primary mx-1" to="/login" role="button">
-                Login
-              </Link>
-              <Link className="btn btn-primary mx-1" to="/signup" role="button">
-                Sign up
-              </Link>
+            <div className="d-flex gap-2 mt-2 mt-lg-0">
             </div>
           ) : (
-            <button className="btn btn-primary mx-lg-2 mt-2 mt-lg-0" onClick={handlelogout}>
+            <button
+              className="neu-btn neu-btn-danger mt-2 mt-lg-0"
+              onClick={handleLogout}
+            >
               Logout
             </button>
           )}

@@ -1,52 +1,52 @@
-import React from 'react'
-// import notecontext from '../context/notes/noteContext'
-// import { useContext } from 'react'
+import React from "react";
 
 const About = () => {
-  // const a = useContext(notecontext);
-  // useEffect(()=>{
-  //   a.update();
-  //   // eslint-disable-next-line
-  // },[])
-  const containerStyle = {
-    maxWidth: '600px',
-    width: '90%',
-    margin: '0 auto',
-    padding: '20px',
-    border: '1px solid #ccc',
-    borderRadius: '8px',
-    backgroundColor: '#f9f9f9',
-  };
-
-  const headingStyle = {
-    color: '#333',
-  };
-
-  const paragraphStyle = {
-    color: '#555',
-    marginBottom: '10px',
-  };
-
-  const listStyle = {
-    marginLeft: '20px',
-  };
-
-  const listItemStyle = {
-    color: '#666',
-  };
   return (
-    <div className='my-5' style={containerStyle}>
-      <h1 style={headingStyle}>About MyNotes</h1>
-      <p style={paragraphStyle}>Welcome to MyNotes, the simple note-taking app!</p>
-      <p style={paragraphStyle}>With MyNotes, you can:</p>
-      <ul style={listStyle}>
-        <li style={listItemStyle}>Take and save your notes</li>
-        <li style={listItemStyle}>Organize your notes withtags</li>
-        <li style={listItemStyle}>Access your notes from any device</li>
-      </ul>
-      <p style={paragraphStyle}>Start organizing your thoughts and ideas today with MyNotes!</p>
+    <div
+      style={{
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        minHeight: "calc(100vh - 140px)",
+        padding: "20px",
+      }}
+    >
+      <div className="neu-card" style={{ maxWidth: "600px", width: "100%" }}>
+        <h2
+          style={{
+            color: "var(--text-primary)",
+            fontWeight: 700,
+            marginBottom: "16px",
+          }}
+        >
+          ☁️ About CloudDiary
+        </h2>
+        <p style={{ color: "var(--text-secondary)", marginBottom: "12px", lineHeight: 1.7 }}>
+          Welcome to CloudDiary, your secure cloud-based note-taking app!
+        </p>
+        <p style={{ color: "var(--text-secondary)", marginBottom: "16px", lineHeight: 1.7 }}>
+          With CloudDiary, you can:
+        </p>
+        <ul style={{ marginLeft: "20px", marginBottom: "16px" }}>
+          <li style={{ color: "var(--text-muted)", marginBottom: "8px" }}>
+            📝 Take and save your notes securely
+          </li>
+          <li style={{ color: "var(--text-muted)", marginBottom: "8px" }}>
+            🏷️ Organize your notes with tags
+          </li>
+          <li style={{ color: "var(--text-muted)", marginBottom: "8px" }}>
+            🌍 Access your notes from any device
+          </li>
+          <li style={{ color: "var(--text-muted)", marginBottom: "8px" }}>
+            🔊 Listen to your notes with text-to-speech
+          </li>
+        </ul>
+        <p style={{ color: "var(--text-secondary)", lineHeight: 1.7 }}>
+          Start organizing your thoughts and ideas today with CloudDiary!
+        </p>
+      </div>
     </div>
-  )
-}
+  );
+};
 
-export default About
+export default About;

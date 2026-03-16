@@ -2,7 +2,7 @@ import React, { useState, useContext } from "react";
 import notecontext from "../context/notes/noteContext";
 import Spinner from "./Spinner";
 
-const Addnote = (props) => {
+const Addnote = () => {
   const context = useContext(notecontext);
   const { addnote } = context;
   const [text, setText] = useState("");
@@ -12,10 +12,12 @@ const Addnote = (props) => {
   const refresh = () => {
     setText("");
   };
+
   const resetNote = () => {
     setnote({ title: "", description: "", tag: "" });
     refresh();
   };
+
   const handleclick = async () => {
     setLoading(true);
     await addnote(note.title, note.description, note.tag);
@@ -30,122 +32,65 @@ const Addnote = (props) => {
   const handleCopyClick = () => {
     navigator.clipboard.writeText(text);
   };
+
   const HOC = (e) => {
     setText(e.target.value);
     setnote({ ...note, [e.target.name]: e.target.value });
   };
 
   return (
-    <div
-      className="container my-3 p-4"
-      style={{
-        backgroundColor: props.mode === "dark" ? "white" : "#00002B",
-        border: props.mode === "dark" ? "1px solid white" : "1px solid black",
-        maxWidth: "600px",
-        width: "100%",
-        margin: "auto",
-        borderRadius: "10px",
-      }}
-    >
-      <h3
-        className="my-3"
-        style={{
-          color: props.mode === "dark" ? "black" : "white",
-          fontFamily: "Poppins, sans-serif",
-        }}
-      >
-        Add a Note
-      </h3>
-      <div className="mb-3">
-        <label
-          htmlFor="title"
-          className="form-label"
-          style={{
-            color: props.mode === "dark" ? "black" : "white",
-          }}
-        >
-          Title
-        </label>
+    <div className="neu-card" style={{ maxWidth: "600px", margin: "0 auto" }}>
+      <h3 className="neu-section-title">📝 Add a Note</h3>
+
+      <div className="neu-form-group">
+        <label>Title</label>
         <input
-          style={{
-            backgroundColor: props.mode === "dark" ? "black" : "white",
-            color: props.mode === "dark" ? "white" : "black",
-          }}
           type="text"
-          className="form-control"
-          id="title"
+          className="neu-input"
           name="title"
-          placeholder="Title"
+          placeholder="Enter title..."
           onChange={onchange}
           value={note.title}
         />
       </div>
-      <div className="mb-3">
-        <label
-          htmlFor="description"
-          className="form-label"
-          style={{
-            color: props.mode === "dark" ? "black" : "white",
-          }}
-        >
-          Description
-        </label>
+
+      <div className="neu-form-group">
+        <label>Description</label>
         <textarea
-          style={{
-            backgroundColor: props.mode === "dark" ? "black" : "white",
-            color: props.mode === "dark" ? "white" : "black",
-          }}
-          value={note.description}
-          type="text"
-          className="form-control"
-          id="description"
+          className="neu-textarea"
           name="description"
-          placeholder="Description"
+          placeholder="Enter description..."
           onChange={HOC}
+          value={note.description}
         />
       </div>
-      <div className="mb-3">
-        <label
-          htmlFor="tag"
-          className="form-label"
-          style={{
-            color: props.mode === "dark" ? "black" : "white",
-          }}
-        >
-          Tag
-        </label>
+
+      <div className="neu-form-group">
+        <label>Tag</label>
         <input
-          style={{
-            backgroundColor: props.mode === "dark" ? "black" : "white",
-            color: props.mode === "dark" ? "white" : "black",
-          }}
           type="text"
-          className="form-control"
-          id="tag"
+          className="neu-input"
           name="tag"
-          placeholder="tag"
+          placeholder="Enter tag..."
           onChange={onchange}
           value={note.tag}
         />
       </div>
-      <div className="d-flex flex-wrap gap-2">
+
+      <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
         <button
           type="button"
-          className="btn btn-primary d-flex align-items-center gap-2"
+          className="neu-btn neu-btn-primary"
           onClick={handleclick}
           disabled={loading || note.title.length < 3 || note.description.length < 5}
         >
           {loading && <Spinner />}
           Add Note
         </button>
-        <button type="button" className="btn btn-danger" onClick={refresh}>
+        <button type="button" className="neu-btn neu-btn-danger" onClick={refresh}>
           Clear
         </button>
-        <button
-          type="button"
-          className="btn btn-success"
-          onClick={handleCopyClick}
-        >
+        <button type="button" className="neu-btn neu-btn-success" onClick={handleCopyClick}>
           Copy
         </button>
       </div>
