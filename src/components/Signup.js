@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { PersonFill } from "react-bootstrap-icons";
+import BACKEND_URL from "../config";
 const Signup = (props) => {
   let navigate = useNavigate();
   const [Credentials, setCredentials] = useState({
@@ -10,24 +11,33 @@ const Signup = (props) => {
   });
   const handlesubmit = async (e) => {
     e.preventDefault();
-    const response = await fetch(`http://localhost:5000/api/auth/createuser`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        name: Credentials.name,
-        email: Credentials.email,
-        password: Credentials.password,
-      }),
-    });
-    const json = await response.json();
-    //   console.log(json);
-    if (json.success) {
-      localStorage.setItem("token", json.authtoken);
-      navigate("/");
-    } else {
-      alert("Some Error Occured");
+    try {
+      const response = await fetch(`${BACKEND_URL}/api/auth/createuser`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: Credentials.name,
+          email: Credentials.email,
+          password: Credentials.password,
+        }),
+      });
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      const json = await response.json();
+      if (json.success) {
+        localStorage.setItem("token", json.authtoken);
+        navigate("/");
+      } else {
+        alert(json.error || "Some Error Occurred");
+      }
+    } catch (error) {
+      console.error("Signup error:", error);
+      alert(
+        "Failed to connect to server. Please check your internet connection and try again.",
+      );
     }
   };
   const onchange = (e) => {

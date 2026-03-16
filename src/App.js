@@ -44,7 +44,6 @@ function App() {
     }
   };
   return (
-    <>
       <Notestate>
         <BrowserRouter>
           <Navbar
@@ -74,7 +73,6 @@ function App() {
           </div>
         </BrowserRouter>
       </Notestate>
-    </>
   );
 }
 
