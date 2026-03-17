@@ -2,12 +2,14 @@ import React from "react";
 
 const ViewNote = ({ selectedNote, onClose }) => {
   const handleCopyClick = () => {
+    if (!selectedNote) return;
     navigator.clipboard.writeText(
       selectedNote.title + "\n" + selectedNote.description
     );
   };
 
   const textToSpeech = () => {
+    if (!selectedNote) return;
     const Speech = new SpeechSynthesisUtterance();
     const message = selectedNote.title + " " + selectedNote.description;
     Speech.lang = "en";
@@ -77,7 +79,7 @@ const ViewNote = ({ selectedNote, onClose }) => {
                     wordBreak: "break-word",
                   }}
                 >
-                  {selectedNote.title}
+                  {selectedNote?.title}
                 </h5>
                 <p
                   style={{
@@ -89,10 +91,10 @@ const ViewNote = ({ selectedNote, onClose }) => {
                     wordBreak: "break-word",
                   }}
                 >
-                  {selectedNote.description}
+                  {selectedNote?.description}
                 </p>
               </div>
-              {selectedNote.tag && (
+              {selectedNote?.tag && (
                 <span
                   style={{
                     display: "inline-block",

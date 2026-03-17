@@ -41,12 +41,10 @@ const Notes = () => {
     });
   };
 
-  const [showViewModal, setShowViewModal] = useState(false);
   const [selectedNote, setSelectedNote] = useState(null);
 
   const viewnote = (currentnote) => {
     setSelectedNote(currentnote);
-    setShowViewModal(true);
   };
 
   const handleclick = async () => {
@@ -64,12 +62,10 @@ const Notes = () => {
     <>
       <Addnote />
 
-      {showViewModal && selectedNote && (
-        <ViewNote
-          selectedNote={selectedNote}
-          onClose={() => setShowViewModal(false)}
-        />
-      )}
+      <ViewNote
+        selectedNote={selectedNote}
+        onClose={() => setSelectedNote(null)}
+      />
 
       {/* Hidden trigger for Bootstrap modal */}
       <button
