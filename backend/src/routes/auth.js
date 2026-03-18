@@ -64,19 +64,21 @@ router.post('/login', async (req, res) => {
   }
 });
 
-// POST /api/auth/google — Verify Google ID token (credential) and issue app JWT
+// POST /api/auth/google — Verify Google access token and issue app JWT
 router.post('/google', async (req, res) => {
-  const { credential } = req.body;
-  if (!credential) {
-    return res.status(400).json({ success: false, error: 'Google credential is required' });
+  const { accessToken } = req.body;
+  if (!accessToken) {
+    return res.status(400).json({ success: false, error: 'Google access token is required' });
   }
   try {
-    // 1. Verify the credential (ID token JWT) directly — no code exchange needed
-    const ticket = await googleClient.verifyIdToken({
-      idToken: credential,
-      audience: process.env.GOOGLE_CLIENT_ID,
+    // 1. Fetch user profile from Google using the access token
+    const googleRes = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+      headers: { Authorization: `Bearer ${accessToken}` },
     });
-    const { sub: googleId, name, email, picture } = ticket.getPayload();
+    if (!googleRes.ok) {
+      return res.status(401).json({ success: false, error: 'Invalid Google access token' });
+    }
+    const { sub: googleId, name, email, picture } = await googleRes.json();
 
     // 2. Upsert user in MongoDB (find by email or googleId)
     let user = await User.findOne({ $or: [{ email }, { googleId }] });

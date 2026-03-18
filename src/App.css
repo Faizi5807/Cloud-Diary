@@ -366,30 +366,48 @@
   font-size: 0.95rem;
 }
 
-/* ── Google OAuth Divider ── */
+/* ── Social Sign-In Section ── */
 .google-divider {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 20px 0 16px;
-  color: var(--text-muted);
-  font-size: 0.85rem;
+  text-align: center;
+  margin: 24px 0 16px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
 }
 
-.google-divider::before,
-.google-divider::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: var(--shadow-dark);
-  opacity: 0.4;
-}
-
-/* ── Google Button wrapper (centres the widget) ── */
-.google-btn-wrapper {
+.social-btn-row {
   display: flex;
   justify-content: center;
-  margin-top: 4px;
+  gap: 20px;
+  padding-bottom: 20px;
+}
+
+.social-icon-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: none;
+  background: var(--bg-card);
+  box-shadow: var(--shadow-raised);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  padding: 0;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  font-family: var(--font-family);
+}
+
+.social-icon-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 8px 8px 16px var(--shadow-dark), -8px -8px 16px var(--shadow-light);
+}
+
+.social-icon-btn:active {
+  box-shadow: var(--shadow-inset-sm);
+  transform: translateY(0);
 }
 
 /* ── Notes Grid ── */
