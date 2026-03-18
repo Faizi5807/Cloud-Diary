@@ -366,6 +366,32 @@
   font-size: 0.95rem;
 }
 
+/* ── Google OAuth Divider ── */
+.google-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0 16px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.google-divider::before,
+.google-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--shadow-dark);
+  opacity: 0.4;
+}
+
+/* ── Google Button wrapper (centres the widget) ── */
+.google-btn-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 4px;
+}
+
 /* ── Notes Grid ── */
 .notes-grid {
   display: grid;

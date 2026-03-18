@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import BACKEND_URL from "../config";
 import Spinner from "./Spinner";
+import { GoogleLogin } from "@react-oauth/google";
 
 const AuthPage = ({ defaultTab = "login" }) => {
   const navigate = useNavigate();
@@ -51,7 +52,9 @@ const AuthPage = ({ defaultTab = "login" }) => {
       }
     } catch (error) {
       console.error("Login error:", error);
-      alert("Failed to connect to server. Please check your internet connection and try again.");
+      alert(
+        "Failed to connect to server. Please check your internet connection and try again."
+      );
     } finally {
       setLoading(false);
     }
@@ -86,7 +89,35 @@ const AuthPage = ({ defaultTab = "login" }) => {
       }
     } catch (error) {
       console.error("Signup error:", error);
-      alert("Failed to connect to server. Please check your internet connection and try again.");
+      alert(
+        "Failed to connect to server. Please check your internet connection and try again."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Google OAuth — verify credential (ID token) on backend
+  const handleGoogleSuccess = async (authResponse) => {
+    const { credential } = authResponse;
+    setLoading(true);
+    try {
+      const response = await fetch(`${BACKEND_URL}/api/auth/google`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ credential }),
+      });
+      const json = await response.json();
+      console.log("this is json", json);
+      if (json.success) {
+        localStorage.setItem("token", json.authtoken);
+        navigate("/");
+      } else {
+        alert(json.error || "Google sign-in failed. Please try again.");
+      }
+    } catch (error) {
+      console.error("Google auth error:", error);
+      alert("Failed to sign in with Google. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -217,6 +248,18 @@ const AuthPage = ({ defaultTab = "login" }) => {
               </button>
             </form>
           )}
+
+          {/* Google Sign-In — works for both login and signup (upsert) */}
+          <div className="google-divider">
+            <span>or continue with</span>
+          </div>
+          <div className="google-btn-wrapper">
+            <GoogleLogin
+              onSuccess={handleGoogleSuccess}
+              onError={() => alert("Google sign-in failed. Please try again.")}
+              useOneTap={false}
+            />
+          </div>
         </div>
       </div>
     </div>

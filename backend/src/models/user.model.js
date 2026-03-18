@@ -14,10 +14,20 @@ const userSchema = new mongoose.Schema({
     trim: true,
     lowercase: true,
   },
+  // Optional — Google OAuth users won't have a password
   password: {
     type: String,
-    required: true,
+    required: false,
     minlength: 5,
+  },
+  // Google OAuth fields
+  googleId: {
+    type: String,
+    default: null,
+  },
+  picture: {
+    type: String,
+    default: null,
   },
   date: {
     type: Date,
@@ -26,7 +36,8 @@ const userSchema = new mongoose.Schema({
 });
 
 userSchema.pre('save', async function () {
-  if (!this.isModified('password')) return;
+  // Only hash when a password is present and was modified
+  if (!this.password || !this.isModified('password')) return;
   this.password = await bcrypt.hash(this.password, 10);
 });
 

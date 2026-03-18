@@ -3,9 +3,13 @@ const router = express.Router();
 const User = require('../models/user.model');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
+const { OAuth2Client } = require('google-auth-library');
 
 const JWT_SECRET = process.env.JWT_SECRET || 'super_secret_key';
 const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || '7d';
+
+// For credential (ID token) verification, only the client ID is needed
+const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
 // POST /api/auth/createuser - Create user (signup)
 router.post('/createuser', async (req, res) => {
@@ -57,6 +61,40 @@ router.post('/login', async (req, res) => {
   } catch (err) {
     console.error(err.message);
     res.status(500).json({ success: false, error: 'Server error' });
+  }
+});
+
+// POST /api/auth/google — Verify Google ID token (credential) and issue app JWT
+router.post('/google', async (req, res) => {
+  const { credential } = req.body;
+  if (!credential) {
+    return res.status(400).json({ success: false, error: 'Google credential is required' });
+  }
+  try {
+    // 1. Verify the credential (ID token JWT) directly — no code exchange needed
+    const ticket = await googleClient.verifyIdToken({
+      idToken: credential,
+      audience: process.env.GOOGLE_CLIENT_ID,
+    });
+    const { sub: googleId, name, email, picture } = ticket.getPayload();
+
+    // 2. Upsert user in MongoDB (find by email or googleId)
+    let user = await User.findOne({ $or: [{ email }, { googleId }] });
+    if (user) {
+      // Keep googleId + picture up to date on subsequent logins
+      if (!user.googleId) user.googleId = googleId;
+      if (picture) user.picture = picture;
+      await user.save();
+    } else {
+      user = await User.create({ name, email, picture, googleId });
+    }
+
+    // 3. Issue the app's own JWT (same shape as email/password login)
+    const authtoken = jwt.sign({ id: user._id }, JWT_SECRET, { expiresIn: JWT_EXPIRES_IN });
+    res.json({ success: true, authtoken });
+  } catch (err) {
+    console.error('Google auth error:', err.message);
+    res.status(500).json({ success: false, error: 'Google authentication failed' });
   }
 });
 
