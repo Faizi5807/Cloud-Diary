@@ -9,8 +9,8 @@ const app = express();
 
 const allowedOrigins = [
   'http://localhost:3000',
-  process.env.FRONTEND_URL,          // e.g. "https://my-diary-app.vercel.app"
-  'https://cloud-diary.vercel.app',  // Example production domain (put yours here)
+  process.env.FRONTEND_URL,
+  'https://cloud-diary-gbwj.vercel.app',
 ].filter(Boolean);
 
 app.use(cors({ 
