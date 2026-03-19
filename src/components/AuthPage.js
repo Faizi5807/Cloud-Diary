@@ -35,6 +35,7 @@ const AuthPage = ({ defaultTab = "login" }) => {
       const response = await fetch(`${BACKEND_URL}/api/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        credentials: "include",
         body: JSON.stringify({
           email: loginCreds.email,
           password: loginCreds.password,
@@ -71,6 +72,7 @@ const AuthPage = ({ defaultTab = "login" }) => {
       const response = await fetch(`${BACKEND_URL}/api/auth/createuser`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        credentials: "include",
         body: JSON.stringify({
           name: registerCreds.name,
           email: registerCreds.email,
@@ -105,6 +107,7 @@ const AuthPage = ({ defaultTab = "login" }) => {
         const response = await fetch(`${BACKEND_URL}/api/auth/google`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
+          credentials: "include",
           body: JSON.stringify({ accessToken: tokenResponse.access_token }),
         });
         const json = await response.json();

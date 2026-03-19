@@ -2,6 +2,7 @@ import React from "react";
 import notecontext from "./noteContext";
 import { useState } from "react";
 import BACKEND_URL from "../../config";
+import { authFetch } from "../../api";
 
 const Notestate = (props) => {
   const notesinitial = [];
@@ -9,7 +10,7 @@ const Notestate = (props) => {
 
   const getallnotes = async () => {
     try {
-      const response = await fetch(`${BACKEND_URL}/api/notes/fetchallnotes`, {
+      const response = await authFetch(`${BACKEND_URL}/api/notes/fetchallnotes`, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
@@ -38,7 +39,7 @@ const Notestate = (props) => {
   // Add a note
   const addnote = async (title, description, tag) => {
     try {
-      const response = await fetch(`${BACKEND_URL}/api/notes/addnote`, {
+      const response = await authFetch(`${BACKEND_URL}/api/notes/addnote`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -62,7 +63,7 @@ const Notestate = (props) => {
   //delete a note
   const deletenote = async (id) => {
     try {
-      const response = await fetch(
+      const response = await authFetch(
         `${BACKEND_URL}/api/notes/deletenote/${id}`,
         {
           method: "DELETE",
@@ -86,7 +87,7 @@ const Notestate = (props) => {
   //edit a note
   const editnote = async (id, title, description, tag) => {
     try {
-      const response = await fetch(
+      const response = await authFetch(
         `${BACKEND_URL}/api/notes/updatenote/${id}`,
         {
           method: "PUT",
