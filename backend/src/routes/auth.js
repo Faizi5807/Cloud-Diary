@@ -166,7 +166,7 @@ router.post('/refresh', async (req, res) => {
     return res.status(403).json({ success: false, error: 'Refresh token expired or invalid' });
   }
 
-  const accessToken = jwt.sign({ id: stored.userId }, process.env.JWT_SECRET, { expiresIn: process.env.JWT_EXPIRES_IN });
+  const accessToken = jwt.sign({ id: stored.userId }, JWT_SECRET, { expiresIn: JWT_EXPIRES_IN });
   res.json({ success: true, authtoken: accessToken });
 });
 

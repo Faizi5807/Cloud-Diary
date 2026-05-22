@@ -7,7 +7,7 @@ const fetchUser = async (req, res, next) => {
     return res.status(401).json({ error: 'Please authenticate using a valid token' });
   }
   try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'super_secret_key');
     req.user = await User.findById(decoded.id).select('-password');
     if (!req.user) {
       return res.status(401).json({ error: 'User not found' });
