@@ -3,8 +3,8 @@ const router = express.Router();
 const Note = require('../models/note.model');
 const fetchUser = require('../middleware/fetchUser');
 
-// GET /api/notes/fetchallnotes - Fetch all notes for the logged-in user
-router.get('/',async(req,res)=>{
+// GET /api/notes/ - Fetch all notes for the logged-in user
+router.get('/', fetchUser, async(req,res)=>{
   try {
     const notes = await Note.find({ user: req.user._id }).sort({ date: -1 });
     res.json(notes);

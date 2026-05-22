@@ -140,15 +140,15 @@ router.post("/google", async (req, res) => {
 
     // 3. Issue the app's own JWT (same shape as email/password login)
     // AFTER
-    const { accessToken, refreshToken } = await generateTokens(user._id);
+    const tokens = await generateTokens(user._id);
     res
-      .cookie("refreshToken", refreshToken, {
+      .cookie("refreshToken", tokens.refreshToken, {
         httpOnly: true,
         sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
         secure: process.env.NODE_ENV === "production",
         maxAge: 30 * 24 * 60 * 60 * 1000,
       })
-      .json({ success: true, authtoken: accessToken });
+      .json({ success: true, authtoken: tokens.accessToken });
   } catch (err) {
     console.error("Google auth error:", err.message);
     res
